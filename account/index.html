@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d19">
+<meta name="referrer" content="no-referrer">
+<title>บัญชีของฉัน · MAVORY</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="เข้าสู่ระบบเพื่อดูคีย์ MAVORY ที่ผูกกับบัญชีของคุณ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020b10;--surface:#07151d;--surface2:#0b1d26;--fg:#e9f4f7;--muted:#8fa8b3;--line:#183541;--line2:#25505f;--teal:#09e0d0;--blue:#24a9f3;--bad:#ff7b8f;--ok:#2fe0a8;--font-display:"Prompt","IBM Plex Sans Thai",system-ui,sans-serif;--font-body:"IBM Plex Sans Thai",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 20%,rgba(0,195,172,.14),transparent 32%),radial-gradient(ellipse at 96% 40%,rgba(0,120,190,.12),transparent 30%),linear-gradient(115deg,#020a0d 0%,#031118 48%,#02090e 100%);color:var(--fg);font:15px/1.55 var(--font-body);overflow-x:hidden}
+a{color:var(--teal)}
+.page{width:min(460px,calc(100% - 32px));margin:0 auto;padding:28px 0 40px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.wordmark{font:700 16px var(--font-display);letter-spacing:.22em;color:#eaf7f8;text-decoration:none}
+.wordmark span{color:var(--teal)}
+.top a.back{color:var(--muted);font-size:13px;text-decoration:none}
+.top a.back:hover{color:var(--fg)}
+h1{font:700 clamp(26px,6vw,32px)/1.2 var(--font-display);margin:0 0 6px;letter-spacing:-.01em}
+h1 .gradient{background:linear-gradient(90deg,#04e5d1 5%,#3fa9f4 55%,#9b56ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#a0b8c2;margin:0 0 20px;font-size:14px}
+.card{border:1px solid rgba(29,199,227,.45);border-radius:18px;padding:22px 20px 20px;background:linear-gradient(145deg,rgba(6,22,30,.97),rgba(5,18,27,.94));box-shadow:0 0 26px rgba(0,180,215,.10)}
+.field{margin-bottom:15px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.inp{position:relative}
+input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line2);background:#04121a;color:var(--fg);font:15px var(--font-body);padding:0 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(9,224,208,.18)}
+input[aria-invalid=true]{border-color:var(--bad)}
+.inp input.pw{padding-right:48px}
+.eye{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.eye:hover,.eye:focus-visible{color:var(--fg);background:rgba(255,255,255,.05);outline:none}
+.hint{color:var(--muted);font-size:12.5px;margin-top:5px}
+.ferr{color:var(--bad);font-size:12.5px;margin-top:5px;min-height:0}
+.ferr:empty{display:none}
+.alert{border-radius:12px;padding:11px 13px;font-size:14px;margin:4px 0 14px;border:1px solid rgba(255,123,143,.45);background:rgba(255,80,110,.08);color:#ffc4cd}
+.alert[hidden]{display:none}
+.btn{width:100%;height:50px;border:0;border-radius:13px;font:600 16px var(--font-display);color:#02161a;background:linear-gradient(90deg,#09e0d0,#3fa9f4);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible{outline:3px solid rgba(9,224,208,.45);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(2,22,26,.35);border-top-color:#02161a;animation:sp .8s linear infinite;display:none}
+.btn[disabled] .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.small{color:var(--muted);font-size:13px;text-align:center;margin-top:14px}
+.small a{text-decoration:none;font-weight:600}
+.done[hidden],.form[hidden]{display:none}
+.done h2{font:700 22px var(--font-display);margin:0 0 4px;color:var(--ok)}
+.done .who{color:var(--muted);margin:0 0 16px;font-size:14px}
+.done .who b{color:var(--fg);font-family:var(--mono);font-weight:500}
+.steps{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(4,18,26,.7)}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--font-display);color:#02161a;background:var(--teal)}
+.steps b{display:block;font-size:14.5px}
+.steps span{color:var(--muted);font-size:13px}
+.steps a.go{display:inline-block;margin-top:7px;font-weight:600;text-decoration:none;border:1px solid rgba(9,224,208,.55);border-radius:10px;padding:6px 12px;font-size:13px}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:20px}
+.foot a{text-decoration:none}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* Concept 02: split-panel checkout and identity experience */
+:root{--bg:#100d19;--surface:#1b1725;--surface2:#261d36;--fg:#f9f6ff;--muted:#b4adc5;--line:#ffffff22;--line2:#ffffff38;--teal:#dfcaff;--blue:#b7a1ff;--bad:#ff9bb1;--ok:#9be9b8}
+html{background:var(--bg)}body{background:radial-gradient(ellipse at 0 0,#48276488,transparent 42%),#100d19;color:var(--fg);font-size:15px;line-height:1.65}.preview-bar{background:#2a203c;color:#e4d5ff;font-size:12px;text-align:center;padding:9px 12px}.site-nav{position:relative;border-bottom:1px solid var(--line);background:#100d19d9}.nav-wrap{width:min(1240px,calc(100% - 60px));margin:auto;min-height:73px;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none}.mav-symbol{width:38px;height:38px}.mav-word{display:inline-flex;align-items:center;font:700 27px/1 Prompt,sans-serif;letter-spacing:-.065em}.mav-play-o{width:.93em;height:.93em;margin:0 .03em}.nav-back{font-weight:600;color:#e1ccff;text-decoration:none;font-size:13px}.nav-back:hover{text-decoration:underline}.page{width:min(1180px,calc(100% - 60px));padding:38px 0 44px;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:start;gap:28px;margin:auto}.aside{position:sticky;top:20px;min-height:640px;border:1px solid #ffffff28;border-radius:20px;padding:35px;overflow:hidden;isolation:isolate;background:#221733;display:flex;flex-direction:column;justify-content:space-between}.aside:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#170f24 0%,#170f24d9 36%,#2b1a4055 100%),url('/mavory/assets/hero.jpg') center/cover;z-index:-1;opacity:.8}.aside .marker{font:600 11px var(--font-body);letter-spacing:.2em;color:#e6bfff}.aside h2{font:600 clamp(33px,4.3vw,54px)/1.22 Prompt,sans-serif;letter-spacing:-.04em;margin:16px 0;color:#fff}.aside h2 span{color:#dfbfff}.aside p{color:#dfd2ed;max-width:390px;font-size:15px;margin:0}.aside-list{display:grid;gap:12px;margin:38px 0 0}.aside-item{display:flex;align-items:center;gap:13px;border:1px solid #ffffff28;background:#20162bb8;backdrop-filter:blur(10px);padding:13px;border-radius:10px}.aside-item em{font-style:normal;width:34px;height:34px;border-radius:9px;background:#d9bfff22;color:#e7c8ff;display:grid;place-items:center;font:600 14px Prompt,sans-serif}.aside-item b,.aside-item small{display:block}.aside-item small{color:#c5b7d8;font-size:12px}.aside-foot{font-size:11px;color:#c8b8dd;margin:22px 0 0}.form-pane{min-width:0}.form-pane>.top{display:none}.form-pane h1{font:600 clamp(27px,3.8vw,42px)/1.3 Prompt,sans-serif;letter-spacing:-.045em;margin:9px 0}.gradient{background:linear-gradient(100deg,#f6c6e3,#d5baff)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}.form-pane .lead{font-size:14px;color:var(--muted);margin:0 0 24px}.form-kicker{font:600 11px var(--font-body);letter-spacing:.15em;color:#d9baff}.card{background:#1c1728;border:1px solid #ffffff28;border-radius:20px;padding:25px;box-shadow:0 12px 45px #0003}.field{margin-bottom:19px}label{font-weight:600;color:#f2e8ff}input{background:#14101f;border-color:#ffffff30;border-radius:8px;color:var(--fg);height:50px}input:focus{border-color:#d9bbff;box-shadow:0 0 0 3px #d9bbff22}input::placeholder{color:#91859f}.btn{background:linear-gradient(100deg,#e4c9ff,#bfb0ff);color:#201331;border-radius:8px;height:53px;font-weight:700}.btn:focus-visible{outline:3px solid #d9bbff66}.btn[disabled]{opacity:.65;cursor:not-allowed}.hint,.small,.foot{color:var(--muted)}.tabs{background:#171222;border-color:#ffffff28;border-radius:10px}.tabs button.on{background:#dfcaff;color:#231533}.tabs button{border-radius:7px}.sec{font:600 13px var(--font-body);letter-spacing:.03em;color:#e1c9ff;margin:20px 0 10px}.card>.sec:first-of-type{margin-top:0}.pk label.opt{background:#151120;border-color:#ffffff2a;border-radius:9px;padding:13px}.pk label.opt.on{border-color:#d6b9ff;background:#38294c;box-shadow:0 0 0 2px #d6b9ff20}.pk .pr{color:#e0c8ff}.pk input[type=radio]{accent-color:#cdb1ff}.pk label.opt.best .nm b:after{background:#dfcaff;color:#231533}.pay{background:#151120;border-color:#ffffff26;border-radius:10px;padding:18px}.drop{border-color:#9678c866;background:#1a1327;border-radius:10px}.cur{border-radius:10px}.steps li{background:#151120;border-color:#ffffff22}.steps .n{background:#dfcaff;color:#231533}.steps a.go{border-color:#d9bbff77}.eye:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #d9bbff;outline-offset:3px}.form-pane .foot{margin:18px 0;text-align:left}.demo-note{padding:12px 14px;border:1px solid #e6bbff45;border-radius:9px;background:#33233f;color:#e5d2ff;margin-bottom:14px;font-size:13px}.demo-note b{display:block;color:#fff}.closed{background:#392b2d;border-color:#ffd29a45;color:#f8dfbb}.pay #qr:empty:before{content:"QR PAYMENT · PREVIEW ONLY";display:grid;place-items:center;min-height:84px;background:repeating-linear-gradient(135deg,#ffffff06 0 7px,transparent 7px 14px);border:1px dashed #c0a5e85c;border-radius:9px;margin:10px auto;color:#c9b1e7;font-size:11px;letter-spacing:.1em}.demo-link{display:inline-block;margin-top:8px;font-size:13px}.demo-msg{padding:12px;border:1px solid #bda0e566;border-radius:8px;color:#e8d5ff;background:#302340;font-size:13px;margin-top:12px}
+@media(max-width:850px){.page{width:calc(100% - 36px);grid-template-columns:1fr;gap:20px;padding-top:22px}.nav-wrap{width:calc(100% - 36px)}.aside{position:relative;top:auto;min-height:0;padding:24px}.aside:before{background:linear-gradient(90deg,#1c102ddd,#1c102d66),url('/mavory/assets/hero.jpg') center 30%/cover}.aside h2{font-size:36px}.aside-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:18px}.aside-item{padding:9px;gap:8px;align-items:flex-start}.aside-item em{width:25px;height:25px;flex:none;font-size:11px}.aside-item b{font-size:12px}.aside-item small{display:none}.aside-foot{display:none}.card{padding:22px}}
+@media(max-width:500px){.page{width:calc(100% - 24px)}.nav-wrap{width:calc(100% - 24px);min-height:60px}.mav-symbol{width:31px;height:31px}.mav-word{font-size:23px}.nav-back{font-size:12px}.aside{padding:18px}.aside h2{font-size:30px}.aside p{font-size:13px}.aside-list{grid-template-columns:1fr;gap:6px}.aside-item{padding:7px}.aside-item small{display:none}.card{padding:15px}.form-pane h1{font-size:29px}.pk label.opt{padding:10px;gap:7px}.pk .nm b{font-size:13px}.pk .nm small{font-size:11px}.pk .pr{font-size:15px}.sec{font-size:12px}}
+
+/* หน้าบัญชีของฉัน */
+.view[hidden],.okmsg[hidden]{display:none}#v-info:focus{outline:none}
+.okmsg{border-radius:8px;padding:11px 13px;font-size:14px;margin:0 0 14px;border:1px solid #9be9b866;background:#9be9b814;color:#c9f7d8}
+.lnk{border:0;background:none;padding:12px 4px;margin:-12px 0;color:var(--teal);font:600 13px var(--font-body);cursor:pointer}.lnk:hover{text-decoration:underline}
+.rows{margin:0 0 14px}.rows>div{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.rows dt{color:var(--muted);font-size:14px}.rows dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.btn2{min-height:44px;padding:0 16px;border:1px solid #d9bbff77;border-radius:8px;background:transparent;color:var(--fg);font:600 14px var(--font-body);cursor:pointer}.btn2:hover{background:#ffffff10}.btn2[disabled]{opacity:.6;cursor:progress}
+#v-info .sec{margin:26px 0 10px;font-size:15px}
+.keyrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}.keyrow code{flex:1 1 220px;min-width:0;font:500 14px/1.6 var(--mono);overflow-wrap:anywhere;background:#14101f;border:1px solid #ffffff30;border-radius:8px;padding:10px 12px;color:var(--fg)}
+.st{display:inline-block;font-weight:600}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}
+.devs{list-style:none;margin:0;padding:0}.devs li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.devs span{color:var(--muted);text-align:right}
+.empty{color:var(--muted);margin:0 0 12px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media(max-width:850px){.aside-list{display:none}}@media(max-width:500px){.keyrow code{flex-basis:100%}}
+</style>
+</head>
+<body>
+<nav class="site-nav"><div class="nav-wrap"><a class="logo brand-v2" href="/mavory/" aria-label="MAVORY"><svg class="mav-symbol" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mavTile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4e16a3"/><stop offset=".5" stop-color="#280c65"/><stop offset="1" stop-color="#120729"/></linearGradient><linearGradient id="mavRibbon" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#a049ff"/><stop offset=".48" stop-color="#ee69ff"/><stop offset="1" stop-color="#8ceaff"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="16" fill="url(#mavTile)"/><path d="M8.5 32 17 17.5Q19.5 13 22 18l4.4 8.2 5-8.7q3-4.5 5.5.4L42 31" fill="none" stroke="#852dff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/><path d="M8.5 32 17 17.5Q19.5 13 22 18l4.4 8.2 5-8.7q3-4.5 5.5.4L42 31" fill="none" stroke="url(#mavRibbon)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/><path d="m14 26 4-7 2.6 4.7" fill="none" stroke="#fceaff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/><path d="M6 39h27" stroke="#913dff" stroke-opacity=".25" stroke-linecap="round"/></svg><span class="mav-word">MAV<svg class="mav-play-o" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mavRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#785aff"/><stop offset=".45" stop-color="#ff5894"/><stop offset=".78" stop-color="#ffbd77"/><stop offset="1" stop-color="#ff71c3"/></linearGradient></defs><circle cx="16" cy="16" r="11.8" fill="#131125" stroke="url(#mavRing)" stroke-width="6.2"/><path d="M13 10.6 22 16l-9 5.4Z" fill="#fff0f7"/></svg>RY</span></a><a class="nav-back" href="/mavory/">← กลับหน้าแรก</a></div></nav><div class="page"><aside class="aside"><div><div class="marker">MAVORY · YOUR IDENTITY</div><h2>หนึ่งบัญชี<br><span>ทุกจินตนาการ</span></h2><p>ดูคีย์ที่ผูกกับบัญชี คัดลอกไปใช้ และจัดการอีเมลได้ที่นี่</p></div><div class="aside-list"><div class="aside-item"><em>01</em><div><b>เข้าสู่ระบบ</b><small>ใช้บัญชีเดียวกับในแอป</small></div></div><div class="aside-item"><em>02</em><div><b>ดูคีย์ของคุณ</b><small>สถานะ วันหมดอายุ และเครื่อง</small></div></div><div class="aside-item"><em>03</em><div><b>เปลี่ยนอีเมล</b><small>ยืนยันด้วยรหัสทางอีเมล</small></div></div></div><div class="aside-foot">MAVORY · THE CREATIVE FRONTIER</div></aside><main class="form-pane"><div class="form-kicker" id="kick">ACCOUNT / SIGN IN</div>
+  <h1 id="ttl">เข้าสู่ระบบ <span class="gradient">MAVORY</span></h1>
+  <p class="lead" id="lead">ดูคีย์ที่ผูกกับบัญชี วันหมดอายุ และเครื่องที่ใช้อยู่ ใช้ชื่อผู้ใช้กับรหัสผ่านเดียวกับในแอป</p>
+  <div class="card">
+    <div class="alert" id="alert" role="alert" hidden></div>
+    <div class="okmsg" id="okmsg" role="status" hidden></div>
+
+    <form id="v-login" class="view" novalidate autocomplete="on">
+      <div class="field"><label for="u">ชื่อผู้ใช้หรืออีเมล</label><input id="u" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200" required></div>
+      <div class="field"><label for="p">รหัสผ่าน</label><div class="inp"><input id="p" class="pw" name="password" type="password" autocomplete="current-password" maxlength="128" required><button type="button" class="eye" data-for="p" aria-label="แสดงรหัสผ่าน" aria-pressed="false"></button></div></div>
+      <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span>เข้าสู่ระบบ</span></button>
+      <p class="small"><button type="button" class="lnk" data-go="forgot">ลืมรหัสผ่าน</button> · <a href="/mavory/signup/index.htm">สร้างบัญชีใหม่</a></p>
+    </form>
+
+    <form id="v-forgot" class="view" novalidate hidden>
+      <div class="field"><label for="fu">ชื่อผู้ใช้หรืออีเมล</label><input id="fu" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200" required><div class="hint">ระบบจะส่งรหัส 6 หลักไปที่อีเมลของบัญชี</div></div>
+      <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span>ส่งรหัสไปที่อีเมล</span></button>
+      <p class="small"><button type="button" class="lnk" data-go="login">กลับไปเข้าสู่ระบบ</button></p>
+    </form>
+
+    <form id="v-reset" class="view" novalidate hidden>
+      <div class="field"><label for="rc">รหัสจากอีเมล</label><input id="rc" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required><div class="hint">ใช้ได้ 15 นาที ไม่เจอให้ดูในโฟลเดอร์สแปม</div></div>
+      <div class="field"><label for="rp">รหัสผ่านใหม่</label><div class="inp"><input id="rp" class="pw" type="password" autocomplete="new-password" maxlength="128" required><button type="button" class="eye" data-for="rp" aria-label="แสดงรหัสผ่าน" aria-pressed="false"></button></div><div class="hint">อย่างน้อย 6 ตัว</div></div>
+      <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span>ตั้งรหัสผ่านใหม่และเข้าสู่ระบบ</span></button>
+      <p class="small"><button type="button" class="lnk" data-go="forgot">ส่งรหัสใหม่</button> · <button type="button" class="lnk" data-go="login">กลับไปเข้าสู่ระบบ</button></p>
+    </form>
+
+    <div id="v-info" class="view" hidden tabindex="-1">
+      <dl class="rows"><div><dt>ชื่อผู้ใช้</dt><dd id="i-u"></dd></div><div><dt>อีเมล</dt><dd id="i-e"></dd></div></dl>
+      <button type="button" class="btn2" data-go="mail">เปลี่ยนอีเมล</button>
+      <div class="sec">คีย์แอป MAVORY</div>
+      <div id="i-key"></div>
+      <div id="i-devs"></div>
+      <div id="i-flow"></div>
+      <div class="acts"><button type="button" class="btn2" id="reload">โหลดข้อมูลใหม่</button><button type="button" class="btn2" id="logout">ออกจากระบบ</button></div>
+    </div>
+
+    <form id="v-mail" class="view" novalidate hidden>
+      <div class="field"><label for="me">อีเมลใหม่</label><input id="me" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="name@gmail.com" required></div>
+      <div class="field"><label for="mp">รหัสผ่านปัจจุบัน</label><div class="inp"><input id="mp" class="pw" type="password" autocomplete="current-password" maxlength="128" required><button type="button" class="eye" data-for="mp" aria-label="แสดงรหัสผ่าน" aria-pressed="false"></button></div><div class="hint">ใช้ยืนยันว่าเป็นเจ้าของบัญชี · คีย์และเครื่องที่ใช้อยู่เหมือนเดิม</div></div>
+      <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span>ส่งรหัสไปที่อีเมลใหม่</span></button>
+      <p class="small"><button type="button" class="lnk" data-go="info">ยกเลิก</button></p>
+    </form>
+
+    <form id="v-code" class="view" novalidate hidden>
+      <div class="field"><label for="mc">รหัสจากอีเมล</label><input id="mc" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required><div class="hint">ใช้ได้ 30 นาที ไม่เจอให้ดูในโฟลเดอร์สแปม</div></div>
+      <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span>ยืนยันเปลี่ยนอีเมล</span></button>
+      <p class="small"><button type="button" class="lnk" data-go="mail">แก้อีเมล / ส่งใหม่</button> · <button type="button" class="lnk" data-go="info">ยกเลิก</button></p>
+    </form>
+  </div>
+  <p class="foot">สอบถามหรือแจ้งปัญหา: <a href="https://line.me/ti/g2/muBD7YiPiBjePNRleXmHWYFkNDwNsN7MnCi-aw" target="_blank" rel="noopener">กลุ่ม LINE OpenChat</a> · <a href="https://www.facebook.com/groups/2954602078229730" target="_blank" rel="noopener">กลุ่ม Facebook</a> · <a href="https://m.me/MavoryAi" target="_blank" rel="noopener">Messenger</a></p>
+</main></div>
+
+<script>
+(function () {
+  'use strict';
+  // เซิร์ฟเวอร์บัญชีตัวเดียวกับในแอป · POST ข้อความ JSON · ไม่ใส่ข้อมูลใน URL
+  var SERVER = 'https://script.google.com/macros/s/AKfycbx7qgsdMs3--OrpF4zRHLF2nkFpoN1G6LWn8xKVQKSqJvpMymRg5NXKb4NfDZ_g1rJWMQ/exec';
+  var PROTO = 1, SK = 'mvAccount';
+  var MSG = {
+    bad_email: 'อีเมลไม่ถูกต้อง', bad_pass: 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัว', bad_login: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', bad_pw: 'รหัสผ่านไม่ถูกต้อง',
+    no_user: 'ไม่พบบัญชีนี้ ตรวจชื่อผู้ใช้หรืออีเมลอีกครั้ง', bad_code: 'รหัสยืนยันไม่ถูกต้อง', code_expired: 'รหัสยืนยันหมดอายุ กด "ส่งรหัสใหม่" แล้วลองอีกครั้ง',
+    acct_expired: 'การเข้าสู่ระบบหมดอายุ เข้าสู่ระบบใหม่อีกครั้ง', email_same: 'อีเมลนี้เป็นอีเมลปัจจุบันของบัญชีอยู่แล้ว', email_used: 'อีเมลนี้มีบัญชีอื่นใช้อยู่แล้ว ใช้อีเมลอื่น',
+    mail_fail: 'ระบบส่งอีเมลขัดข้องชั่วคราว ลองใหม่ภายหลัง', busy: 'เซิร์ฟเวอร์กำลังยุ่ง ลองใหม่อีกครั้งในสักครู่', net: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่',
+    server: 'เซิร์ฟเวอร์ตอบกลับผิดปกติ ลองใหม่อีกครั้ง', empty: 'กรอกให้ครบทุกช่อง'
+  };
+  var HEAD = {
+    login: ['ACCOUNT / SIGN IN', 'เข้าสู่ระบบ', 'ดูคีย์ที่ผูกกับบัญชี วันหมดอายุ และเครื่องที่ใช้อยู่ ใช้ชื่อผู้ใช้กับรหัสผ่านเดียวกับในแอป'],
+    forgot: ['ACCOUNT / PASSWORD', 'ลืมรหัสผ่าน', 'ตั้งรหัสผ่านใหม่ด้วยรหัสที่ส่งไปทางอีเมล'], reset: ['ACCOUNT / PASSWORD', 'ตั้งรหัสผ่านใหม่', ''],
+    info: ['ACCOUNT / MY KEY', 'บัญชีของฉัน', 'คีย์นี้ผูกกับบัญชีของคุณ ในแอปแค่เข้าสู่ระบบ คีย์จะตามไปเอง อย่าส่งคีย์ให้คนอื่น'],
+    mail: ['ACCOUNT / EMAIL', 'เปลี่ยนอีเมล', 'อีเมลนี้ใช้เข้าสู่ระบบและรับรหัสเมื่อลืมรหัสผ่าน'], code: ['ACCOUNT / EMAIL', 'ยืนยันอีเมลใหม่', '']
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { at: '', key: '', newMail: '', who: '' }, busy = false;
+
+  var EYE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  Array.prototype.forEach.call(document.querySelectorAll('.eye'), function (b) {
+    b.innerHTML = EYE;
+    b.addEventListener('click', function () { var i = $(b.getAttribute('data-for')), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'); });
+  });
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function say(id, msg) { $(id).textContent = msg || ''; $(id).hidden = !msg; }
+  function errText(r) {
+    var c = (r && r.err) || 'server';
+    if (c === 'login_locked') return 'ใส่รหัสผิดหลายครั้ง ลองใหม่ในอีก ' + (r.wait || 15) + ' นาที หรือกด "ลืมรหัสผ่าน"';
+    if (c === 'mail_wait') return 'เพิ่งส่งรหัสไป รออีก ' + (r.wait || 60) + ' วินาทีแล้วลองใหม่';
+    return MSG[c] || MSG.server;
+  }
+  function show(v, ok) {
+    ['login', 'forgot', 'reset', 'info', 'mail', 'code'].forEach(function (x) { $('v-' + x).hidden = x !== v; });
+    $('kick').textContent = HEAD[v][0]; $('lead').textContent = HEAD[v][2]; $('lead').hidden = !HEAD[v][2];
+    $('ttl').textContent = HEAD[v][1] + ' '; $('ttl').appendChild(el('span', 'gradient', 'MAVORY'));
+    say('alert', ''); say('okmsg', ok);
+    Array.prototype.forEach.call(document.querySelectorAll('input.pw'), function (i) { i.value = ''; i.type = 'password'; });
+    Array.prototype.forEach.call(document.querySelectorAll('.eye'), function (b) { b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'แสดงรหัสผ่าน'); });
+    ['rc', 'mc'].forEach(function (i) { $(i).value = ''; });
+    var f = v === 'info' ? $('v-info') : $('v-' + v).querySelector('input'); if (f) f.focus({ preventScroll: v === 'info' });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function call(body) {
+    for (var i = 0; i < 3; i++) {
+      var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 30000), text;
+      try { var r = await fetch(SERVER, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', cache: 'no-store', redirect: 'follow', signal: ctl.signal }); text = await r.text(); }
+      catch (x) { clearTimeout(to); return { ok: false, err: 'net' }; }
+      clearTimeout(to);
+      var j; try { j = JSON.parse(text); } catch (x) { return { ok: false, err: 'server' }; }
+      if (!j || typeof j !== 'object' || j.p !== PROTO) return { ok: false, err: 'server' };
+      if (j.err === 'busy' && i < 2) { await sleep(1200 * (i + 1)); continue; }
+      return j;
+    }
+    return { ok: false, err: 'busy' };
+  }
+  // กันกดซ้ำ + ปุ่มหมุนระหว่างรอ
+  async function run(box, fn) {
+    if (busy) return; busy = true; say('alert', ''); say('okmsg', '');
+    var bs = box ? box.querySelectorAll('button') : []; Array.prototype.forEach.call(bs, function (b) { b.disabled = true; });
+    try { await fn(); } finally { busy = false; Array.prototype.forEach.call(bs, function (b) { b.disabled = false; }); }
+  }
+  function keep(at) { S.at = at || ''; try { if (at) sessionStorage.setItem(SK, at); else sessionStorage.removeItem(SK); } catch (x) { /* ไม่เป็นไร */ } } // จำเฉพาะแท็บนี้ ปิดแท็บ = ออกจากระบบ
+  function out(msg) { keep(''); S.key = ''; $('i-key').textContent = ''; $('i-devs').textContent = ''; $('i-flow').textContent = ''; show('login'); if (msg) say('alert', msg); }
+
+  function day(s) { return new Date(s * 1000).toLocaleString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  function left(sec) { var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600); return d ? d + ' วัน' + (h ? ' ' + h + ' ชั่วโมง' : '') : Math.max(1, h) + ' ชั่วโมง'; }
+  function mask(k) { var a = String(k).split('-'); return a.length > 2 ? a[0].slice(0, 12) + '…-••••-' + a[a.length - 1] : '••••'; }
+  function copyBtn(text, label) {
+    var b = el('button', 'btn2', label || 'คัดลอก'); b.type = 'button';
+    b.addEventListener('click', async function () { var ok = true; try { await navigator.clipboard.writeText(text); } catch (x) { ok = false; } b.textContent = ok ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้ กดแสดงแล้วคัดลอกเอง'; setTimeout(function () { b.textContent = label || 'คัดลอก'; }, 2500); });
+    return b;
+  }
+  function secret(text, hidden) {
+    var w = el('div', 'keyrow'), c = el('code', '', hidden), b = el('button', 'btn2', 'แสดง'); b.type = 'button';
+    b.addEventListener('click', function () { var on = b.textContent === 'แสดง'; c.textContent = on ? text : hidden; b.textContent = on ? 'ซ่อน' : 'แสดง'; });
+    w.appendChild(c); w.appendChild(b); w.appendChild(copyBtn(text)); return w;
+  }
+  function rows(list) { var d = el('dl', 'rows'); list.forEach(function (x) { var r = el('div'); r.appendChild(el('dt', '', x[0])); var dd = el('dd'); if (typeof x[1] === 'string') dd.textContent = x[1]; else dd.appendChild(x[1]); r.appendChild(dd); d.appendChild(r); }); return d; }
+  function link(href, text) { var a = el('a', '', text); a.href = href; if (/^https/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
+
+  function draw(r) {
+    $('i-u').textContent = r.u || ''; $('i-e').textContent = r.e || '';
+    var K = $('i-key'), D = $('i-devs'), F = $('i-flow'); K.textContent = ''; D.textContent = ''; F.textContent = '';
+    S.key = r.key || '';
+    if (r.k && S.key) {
+      K.appendChild(secret(S.key, mask(S.key)));
+      var st = { active: ['ใช้งานได้', 'ok'], unused: ['ยังไม่ได้เริ่มใช้', 'ok'], expired: ['หมดอายุแล้ว', 'bad'], revoked: ['ถูกยกเลิก', 'bad'] }[r.k.state] || ['-', ''];
+      var life = r.k.state === 'unused' ? left(r.k.life) + ' (เริ่มนับเมื่อเปิดใช้ในแอป)' : r.k.until ? day(r.k.until) : 'ไม่มีวันหมดอายุ';
+      K.appendChild(rows([['สถานะ', el('span', 'st ' + st[1], st[0])], ['หมดอายุ', life], ['ใช้ทำอะไรได้', { drama: 'ละครสั้น', product: 'คลิปขายสินค้า' }[r.k.feat] || 'ละครสั้นและคลิปขายสินค้า'], ['เครื่องที่ผูกไว้', r.k.max ? r.k.used + ' จาก ' + r.k.max + ' เครื่อง' : r.k.used + ' เครื่อง (ไม่จำกัด)']]));
+    } else {
+      var p = el('p', 'empty', 'บัญชีนี้ยังไม่มีคีย์ ใช้ตัวฟรีในแอปได้เลย หรือ '); p.appendChild(link('/mavory/order/', 'สั่งซื้อตัวเต็ม')); K.appendChild(p);
+    }
+    if (r.devices && r.devices.length) {
+      D.appendChild(el('div', 'sec', 'เครื่องที่ใช้คีย์นี้')); var ul = el('ul', 'devs');
+      r.devices.sort(function (a, b) { return b.last - a.last; }).forEach(function (d) { var li = el('li'); li.appendChild(el('b', '', d.label)); li.appendChild(el('span', '', (d.last ? 'ใช้ล่าสุด ' + day(d.last) : '') + (d.ver ? ' · v' + d.ver : ''))); ul.appendChild(li); });
+      D.appendChild(ul);
+    }
+    if (r.flow && r.flow.length) {
+      F.appendChild(el('div', 'sec', 'รหัส MAVORY Flow ตัวเต็ม'));
+      r.flow.forEach(function (x) { F.appendChild(secret(x.code, '••••-••••-' + String(x.code).slice(-4))); });
+      F.appendChild(el('p', 'hint', 'ใส่รหัสนี้ตอนเปิด MAVORY Flow ตัวเต็ม'));
+    }
+  }
+  async function load(ok) {
+    var r = await call({ a: 'acct_info', at: S.at });
+    if (r.ok) { if (r.at) keep(r.at); draw(r); show('info', ok); return; }
+    if (r.err === 'acct_expired') return out(MSG.acct_expired);
+    show(S.key || $('i-u').textContent ? 'info' : 'login'); say('alert', errText(r));
+  }
+  function on(id, fn) { var f = $(id); f.addEventListener('submit', function (ev) { ev.preventDefault(); run(f, fn); }); }
+  on('v-login', async function () {
+    var u = $('u').value.trim(), p = $('p').value; if (!u || !p) return say('alert', MSG.empty);
+    var r = await call({ a: 'acct_login', u: u, p: p }); if (!r.ok) return say('alert', errText(r));
+    keep(r.at); await load();
+  });
+  on('v-forgot', async function () {
+    var u = $('fu').value.trim(); if (!u) return say('alert', MSG.empty);
+    var r = await call({ a: 'acct_reset_req', u: u }); if (!r.ok) return say('alert', errText(r));
+    S.who = u; show('reset', 'ส่งรหัส 6 หลักไปที่ ' + (r.to || 'อีเมลของบัญชี') + ' แล้ว');
+  });
+  on('v-reset', async function () {
+    var c = $('rc').value.replace(/\D/g, ''), p = $('rp').value; if (c.length !== 6) return say('alert', MSG.bad_code); if (p.length < 6) return say('alert', MSG.bad_pass);
+    var r = await call({ a: 'acct_reset', u: S.who, code: c, p: p }); if (!r.ok) return say('alert', errText(r));
+    keep(r.at); await load('ตั้งรหัสผ่านใหม่แล้ว เครื่องอื่นต้องเข้าสู่ระบบใหม่');
+  });
+  on('v-mail', async function () {
+    var e = $('me').value.trim().toLowerCase(), p = $('mp').value; if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(e)) return say('alert', MSG.bad_email); if (!p) return say('alert', MSG.bad_pw);
+    var r = await call({ a: 'acct_email_req', at: S.at, e: e, p: p }); if (r.err === 'acct_expired') return out(MSG.acct_expired); if (!r.ok) return say('alert', errText(r));
+    S.newMail = e; show('code', 'ส่งรหัส 6 หลักไปที่ ' + e + ' แล้ว');
+  });
+  on('v-code', async function () {
+    var c = $('mc').value.replace(/\D/g, ''); if (c.length !== 6) return say('alert', MSG.bad_code);
+    var r = await call({ a: 'acct_email', at: S.at, e: S.newMail, pin: c }); if (r.err === 'acct_expired') return out(MSG.acct_expired); if (!r.ok) return say('alert', errText(r));
+    if (r.at) keep(r.at); await load('เปลี่ยนอีเมลเรียบร้อยแล้ว');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) { b.addEventListener('click', function () { if (!busy) show(b.getAttribute('data-go')); }); });
+  $('reload').addEventListener('click', function () { run($('v-info'), function () { return load('อัปเดตข้อมูลแล้ว'); }); });
+  $('logout').addEventListener('click', function () { if (!busy) out(); });
+  var saved = ''; try { saved = sessionStorage.getItem(SK) || ''; } catch (x) { /* ไม่เป็นไร */ }
+  if (saved) { S.at = saved; run($('v-login'), function () { return load(); }); }
+})();
+</script>
+</body>
+</html>
